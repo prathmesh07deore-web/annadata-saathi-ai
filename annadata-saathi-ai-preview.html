@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annadata Saathi AI — Interactive Prototype</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-5 min-w-0">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-[var(--secondary)] flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+            🌾
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight">Annadata Saathi AI</h1>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Direct Farm-to-Dealer Trade • ₹0 Upfront AI • 2.5% Post-Sale Fee • Pooled Trucks &amp; Rentable Storage
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modeBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            Interactive Demo Mode
+          </span>
+          <select id="langSelect" aria-label="Voice language" class="text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5">
+            <option value="mr-IN">मराठी (Marathi)</option>
+            <option value="hi-IN">हिंदी (Hindi)</option>
+            <option value="en-IN">English</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 overflow-x-auto whitespace-nowrap border-t border-[var(--card-border)] pt-3">
+        <button id="tabFarmer" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          👨‍🌾 Farmer View (Scan &amp; Sell / Store)
+        </button>
+        <button id="tabPartner" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          🚛 Dealer, Truck &amp; Storage View (<span id="dealCountBadge">1</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- FARMER VIEW -->
+    <section id="farmerSection" class="space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">1. Speak &amp; Scan Seeds or Produce</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              AI quality grading &amp; storage advice cost ₹0. Only 2.5% applies after a direct deal completes.
+            </p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)]">
+            ₹0 Upfront Tools
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2.5 min-w-0">
+            <label for="farmerText" class="block text-xs font-semibold text-[var(--muted-foreground)]">
+              Farmer Voice / Message (Marathi, Hindi, or English)
+            </label>
+            <div class="flex gap-2">
+              <textarea
+                id="farmerText"
+                rows="3"
+                class="w-full text-sm bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5"
+                placeholder="उदा. माझ्याकडे २० क्विंटल सोयाबीन बियाणे आहे, बारामती"
+              >माझ्याकडे २० क्विंटल सोयाबीन बियाणे आहे, बारामती</textarea>
+              <button id="micBtn" type="button" class="px-3 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-xs font-semibold shrink-0">
+                🎙️ Speak
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 items-center">
+              <span class="text-xs text-[var(--muted-foreground)] font-medium">Samples:</span>
+              <button type="button" data-sample="माझ्याकडे २० क्विंटल सोयाबीन बियाणे आहे, बारामती" class="sample-chip text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">
+                🌱 20Q Soybean
+              </button>
+              <button type="button" data-sample="15 quintal wheat in Jejuri, light rain yesterday slight moisture" class="sample-chip text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">
+                🌧️ 15Q Rain-Risk Wheat
+              </button>
+              <button type="button" data-sample="माझ्याकडे ३० क्विंटल कांदा आहे, शिरूर - चांगल्या भावासाठी ठेवायचा आहे" class="sample-chip text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">
+                🧅 30Q Onion (Store)
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2 min-w-0">
+            <span class="block text-xs font-semibold text-[var(--muted-foreground)]">Seed / Crop Photo (Camera or Upload)</span>
+            <label for="cropImage" class="flex flex-col items-center justify-center border-2 border-dashed border-[var(--border)] rounded-xl p-4 min-h-[126px] cursor-pointer bg-[var(--background)] text-center">
+              <input id="cropImage" type="file" accept="image/*" class="hidden" />
+              <img id="imagePreview" alt="Crop preview" class="hidden max-h-36 rounded-lg object-cover" />
+              <div id="uploadHint" class="space-y-1">
+                <div class="text-2xl">📸</div>
+                <div class="text-xs font-semibold">Tap to Upload Seed / Grain Photo</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Optional in demo — pre-loaded sample works immediately</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="analyzeBtn" type="button" class="px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">
+            ✨ Generate AI Quality Passport &amp; Match
+          </button>
+          <span id="statusMsg" class="text-xs text-[var(--muted-foreground)]">Click to inspect the live result below.</span>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="resultsWrap" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Quality Passport -->
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div id="resPassportId" class="text-xs font-bold text-[var(--primary)]">PASS-4820 • GEMINI PIPELINE PREVIEW</div>
+                <h3 id="resTitle" class="text-base font-bold">Soybean Seeds — Digital Quality Passport</h3>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-center shrink-0">
+                <div class="text-xs opacity-90">GRADE</div>
+                <div id="resGrade" class="text-xl font-bold leading-tight">A</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Quantity</div>
+                <div id="resQty" class="font-bold text-sm">20 Quintals</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Location</div>
+                <div id="resLocation" class="font-bold text-sm">Baramati, Pune</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Fair Price</div>
+                <div id="resPrice" class="font-bold text-sm">₹4,700–₹5,050/Q</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Spoilage Risk</div>
+                <div id="resRisk" class="font-bold text-sm text-[var(--success)]">Low</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold mb-1">Visual Inspection Findings</div>
+              <ul id="resObs" class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)]"></ul>
+            </div>
+
+            <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold">मराठी आवाज सारांश</div>
+                <p id="resVoiceMr" class="text-xs mt-0.5"></p>
+              </div>
+              <button id="playVoiceBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold shrink-0">
+                🔊 Play
+              </button>
+            </div>
+          </article>
+
+          <!-- 2.5% Savings + Storage -->
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-[var(--primary)]">TRANSPARENT PRICING</div>
+                <h3 class="text-base font-bold">2.5% Post-Sale Fee vs. Middleman</h3>
+              </div>
+              <span id="resAction" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)]">
+                SELL NOW
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Gross Crop Value</div>
+                <div id="savGross" class="font-bold text-sm">₹97,000</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Typical Broker (~8%)</div>
+                <div id="savBroker" class="font-bold text-sm text-[var(--error)]">-₹7,760</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Our Fee (2.5% Post-Sale)</div>
+                <div id="savFee" class="font-bold text-sm text-[var(--warning)]">-₹2,425</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--primary)]">
+                <div class="text-[var(--muted-foreground)]">Extra Farmer Savings</div>
+                <div id="savExtra" class="font-bold text-base text-[var(--success)]">+₹5,335</div>
+              </div>
+            </div>
+
+            <div class="border-t border-[var(--card-border)] pt-2.5 space-y-1.5">
+              <div class="text-xs font-bold">Smart Storage &amp; Sell-vs-Hold Advice</div>
+              <p id="resReasonEn" class="text-xs text-[var(--muted-foreground)]"></p>
+              <p id="resReasonMr" class="text-xs font-medium text-[var(--primary)]"></p>
+              <ul id="resStorageSteps" class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)]"></ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Matched Partners -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-[var(--primary)]">DIRECT CONNECT</div>
+              <h3 class="text-base font-bold">Matched Dealers, Pooled Trucks &amp; Rentable Godowns</h3>
+            </div>
+            <button id="publishBtn" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
+              🚀 Publish Passport to Dealers
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="space-y-2">
+              <div class="text-xs font-bold">🏪 Verified Direct Dealers</div>
+              <div id="dealersMatchList" class="space-y-2"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold">🚛 Pooled Truck Agencies</div>
+              <div id="trucksMatchList" class="space-y-2"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold">🏚️ Storage / Godowns on Rent</div>
+              <div id="storagesMatchList" class="space-y-2"></div>
+            </div>
+          </div>
+          <div id="publishBanner" class="hidden text-xs font-semibold p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--success)]"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PARTNER VIEW -->
+    <section id="partnerSection" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <div class="text-xs font-bold text-[var(--primary)]">LIVE ESCROW &amp; DISPATCH BOARD</div>
+            <h2 class="text-base font-bold">Active Farmer Quality Passports</h2>
+          </div>
+          <div id="dealsBoard" class="space-y-2.5"></div>
+        </article>
+
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <div class="text-xs font-bold text-[var(--primary)]">GEMINI CALL 4 — VOICE / TEXT ONBOARDING</div>
+            <h2 class="text-base font-bold">Add Dealer, Truck, or Storage on Rent</h2>
+          </div>
+          <div class="space-y-2">
+            <label for="partnerType" class="block text-xs font-semibold">Partner Type</label>
+            <select id="partnerType" class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg p-2">
+              <option value="storage">Storage / Godown Owner (On Rent)</option>
+              <option value="truck">Truck Driver / Transport Agency</option>
+              <option value="dealer">Verified Agro / Seed Dealer</option>
+            </select>
+            <label for="partnerText" class="block text-xs font-semibold">1-Line Details (Marathi or English)</label>
+            <textarea id="partnerText" rows="3" class="w-full text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg p-2" placeholder="e.g. Shivneri Godown, Baramati, 200 quintal space on rent at 25 rupees per quintal"></textarea>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-ptype="storage" data-ptext="Shivneri Agro Godown, Shirur, 300Q capacity on rent at 22 rupees/quintal" class="partner-chip text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">+ Sample Godown</button>
+              <button type="button" data-ptype="truck" data-ptext="Ganesh Pickup Transport, Jejuri to Pune, 20Q free at 65 rupees/quintal" class="partner-chip text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">+ Sample Truck</button>
+              <button type="button" data-ptype="dealer" data-ptext="Nira Seed House, Baramati, buying Soybean at 4920/quintal" class="partner-chip text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">+ Sample Dealer</button>
+            </div>
+            <button id="addPartnerBtn" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
+              ✨ Parse &amp; Add Partner
+            </button>
+            <div id="partnerBanner" class="hidden text-xs font-semibold p-2 rounded-lg bg-[var(--secondary)] text-[var(--success)]"></div>
+          </div>
+        </article>
+      </div>
+
+      <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-base font-bold">Live Partner Directory</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div>
+            <div class="font-bold mb-2">🏪 Dealers (<span id="dCount">0</span>)</div>
+            <div id="dirDealers" class="space-y-2"></div>
+          </div>
+          <div>
+            <div class="font-bold mb-2">🚛 Pooled Trucks (<span id="tCount">0</span>)</div>
+            <div id="dirTrucks" class="space-y-2"></div>
+          </div>
+          <div>
+            <div class="font-bold mb-2">🏚️ Rentable Godowns (<span id="sCount">0</span>)</div>
+            <div id="dirStorages" class="space-y-2"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const db = {
+      dealers: [
+        { name: "Sahyadri Agro & Seed Traders", location: "Baramati, Pune", crops: "Soybean, Wheat, Seeds", bid: 4850, payout: "24h Escrow Payout" },
+        { name: "KrishiUnnati FPO Procurement", location: "Jejuri, Pune", crops: "Soybean, Onion, Seeds", bid: 4790, payout: "Same-Day Pickup Payout" },
+      ],
+      trucks: [
+        { agency: "Kisan Tempo & Fleet Union", route: "Baramati -> Jejuri -> Pune Market", free: 14, rate: 75, slot: "Tomorrow 6:30 AM" },
+        { agency: "MahaAgri Shared Logistics", route: "Shirur -> Wagholi -> Pune Hub", free: 25, rate: 65, slot: "Today 5:00 PM" },
+      ],
+      storages: [
+        { owner: "Mauli Krishi Godown", location: "Jejuri MIDC, Pune", type: "Dry Ventilated + Hermetic", free: 180, rent: 25 },
+        { owner: "Nira Valley Agro Store", location: "Baramati Road, Pune", type: "Moisture-Controlled Seeds", free: 240, rent: 32 },
+      ],
+      deals: [
+        { id: "DEAL-8421", crop: "Soybean Seeds", qty: 15, grade: "A", location: "Baramati, Pune", savings: 4001, status: "Awaiting Dealer Lock" },
+      ],
+      latest: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const inr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+
+    function switchTab(tab) {
+      const isFarmer = tab === "farmer";
+      $("farmerSection").classList.toggle("hidden", !isFarmer);
+      $("partnerSection").classList.toggle("hidden", isFarmer);
+      $("tabFarmer").className = `tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold ${isFarmer ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"}`;
+      $("tabPartner").className = `tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold ${!isFarmer ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"}`;
+      if (!isFarmer) renderPartnerBoard();
+    }
+
+    $("tabFarmer").addEventListener("click", () => switchTab("farmer"));
+    $("tabPartner").addEventListener("click", () => switchTab("partner"));
+
+    document.querySelectorAll(".sample-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("farmerText").value = btn.dataset.sample;
+        runAnalysis();
+      });
+    });
+
+    document.querySelectorAll(".partner-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("partnerType").value = btn.dataset.ptype;
+        $("partnerText").value = btn.dataset.ptext;
+      });
+    });
+
+    $("cropImage").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        $("imagePreview").src = r.result;
+        $("imagePreview").classList.remove("hidden");
+        $("uploadHint").classList.add("hidden");
+      };
+      r.readAsDataURL(f);
+    });
+
+    $("micBtn").addEventListener("click", () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        $("statusMsg").textContent = "Mic unsupported in this viewer — tap any quick sample above.";
+        return;
+      }
+      const rec = new SR();
+      rec.lang = $("langSelect").value;
+      $("micBtn").textContent = "Listening...";
+      rec.onresult = (ev) => { $("farmerText").value = ev.results[0][0].transcript; };
+      rec.onend = () => { $("micBtn").textContent = "🎙️ Speak"; };
+      rec.start();
+    });
+
+    function runAnalysis() {
+      const text = $("farmerText").value.trim();
+      const lower = text.toLowerCase();
+      let crop = "Soybean Seeds", price = 4850, grade = "A", action = "SELL NOW", risk = "Low";
+      if (lower.includes("wheat") || lower.includes("गहू")) { crop = "Wheat"; price = 2750; }
+      if (lower.includes("onion") || lower.includes("कांदा")) { crop = "Onion"; price = 2150; action = "STORE AND HOLD"; risk = "Medium"; }
+      if (lower.includes("rain") || lower.includes("moisture") || lower.includes("पाऊस")) { grade = "B"; action = "DRY THEN SELL"; risk = "High"; }
+
+      const num = text.match(/(\d+(?:\.\d+)?)/);
+      const qty = num ? Number(num[1]) : 20;
+      const loc = lower.includes("jejuri") ? "Jejuri, Pune" : lower.includes("shirur") ? "Shirur, Pune" : "Baramati, Pune";
+
+      const gross = qty * price;
+      const broker = Math.round(gross * 0.08);
+      const fee = Math.round(gross * 0.025);
+      const extra = broker - fee;
+
+      db.latest = {
+        id: "PASS-" + Math.floor(1000 + Math.random() * 8999),
+        crop, qty, grade, loc, price, extra,
+      };
+
+      $("resPassportId").textContent = `${db.latest.id} • GEMINI PIPELINE PREVIEW`;
+      $("resTitle").textContent = `${crop} — Digital Quality Passport`;
+      $("resGrade").textContent = grade;
+      $("resQty").textContent = `${qty} Quintals`;
+      $("resLocation").textContent = loc;
+      $("resPrice").textContent = `${inr(price - 150)}–${inr(price + 200)}/Q`;
+      $("resRisk").textContent = risk;
+      $("resRisk").className = `font-bold text-sm ${risk === "High" ? "text-[var(--error)]" : risk === "Medium" ? "text-[var(--warning)]" : "text-[var(--success)]"}`;
+
+      $("resObs").innerHTML = (
+        risk === "High"
+          ? ["Surface dampness indicators detected; requires 1-day sun drying.", "Moderate kernel uniformity; clean foreign debris before bagging."]
+          : ["Uniform seed size and clean outer coat profile.", "Low visible broken pieces or impurities; ready for direct dealer bid."]
+      ).map((x) => `<li>${x}</li>`).join("");
+
+      $("resVoiceMr").textContent = `तुमच्या ${qty} क्विंटल ${crop} साठी ग्रेड ${grade} पासपोर्ट तयार आहे. थेट विक्रीतून सुमारे ${inr(extra)} बचत होऊ शकते.`;
+      $("resAction").textContent = action;
+      $("savGross").textContent = inr(gross);
+      $("savBroker").textContent = "-" + inr(broker);
+      $("savFee").textContent = "-" + inr(fee);
+      $("savExtra").textContent = "+" + inr(extra);
+
+      $("resReasonEn").textContent =
+        action === "DRY THEN SELL"
+          ? "Moisture risk flagged: sun-dry 1 day before bagging, then sell direct or rent ventilated storage."
+          : action === "STORE AND HOLD"
+          ? "Holding in dry ventilated storage for 2–3 weeks protects crop quality for better dealer rates."
+          : "Grade A batch qualifies for immediate direct dealer offers at a 2.5% post-sale fee.";
+      $("resReasonMr").textContent =
+        action === "DRY THEN SELL"
+          ? "ओलावा असल्याने १ दिवस उन्हात वाळवा आणि नंतर थेट विक्री किंवा भाड्याच्या गोदामात ठेवा."
+          : action === "STORE AND HOLD"
+          ? "चांगल्या दरासाठी हवेशीर गोदामात २-३ आठवडे सुरक्षित साठवणूक करा."
+          : "उत्तम दर्जा असल्याने २.५% शुल्कात थेट व्यापाऱ्याला विकून जास्त नफा मिळवा.";
+
+      $("resStorageSteps").innerHTML = [
+        "पोती जमिनीपासून लाकडी फळ्यांवर ठेवा (Keep bags on pallets off damp floors).",
+        "बियाण्यासाठी कोरडी किंवा हर्मेटिक पोती वापरा (Use dry/hermetic sacks).",
+      ].map((s) => `<li>${s}</li>`).join("");
+
+      $("dealersMatchList").innerHTML = db.dealers.map((d) => `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+          <div class="font-bold">${d.name}</div>
+          <div class="text-[var(--muted-foreground)]">${d.location} • ${d.payout}</div>
+          <div class="font-semibold mt-1">Offer: ${inr(d.bid)}/Q</div>
+        </div>`).join("");
+
+      $("trucksMatchList").innerHTML = db.trucks.map((t) => `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+          <div class="font-bold">${t.agency}</div>
+          <div class="text-[var(--muted-foreground)]">${t.route}</div>
+          <div class="font-semibold mt-1">${t.free}Q free • ${inr(t.rate)}/Q</div>
+        </div>`).join("");
+
+      $("storagesMatchList").innerHTML = db.storages.map((s) => `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+          <div class="font-bold">${s.owner}</div>
+          <div class="text-[var(--muted-foreground)]">${s.location} • ${s.type}</div>
+          <div class="font-semibold mt-1">${s.free}Q free • Rent: ${inr(s.rent)}/Q/mo</div>
+        </div>`).join("");
+
+      $("publishBanner").classList.add("hidden");
+    }
+
+    $("analyzeBtn").addEventListener("click", runAnalysis);
+
+    $("playVoiceBtn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance($("resVoiceMr").textContent);
+      u.lang = "mr-IN";
+      window.speechSynthesis.speak(u);
+    });
+
+    $("publishBtn").addEventListener("click", () => {
+      if (!db.latest) return;
+      const newId = "DEAL-" + Math.floor(1000 + Math.random() * 8999);
+      db.deals.unshift({
+        id: newId,
+        crop: db.latest.crop,
+        qty: db.latest.qty,
+        grade: db.latest.grade,
+        location: db.latest.loc,
+        savings: db.latest.extra,
+        status: "Awaiting Dealer Lock",
+      });
+      $("dealCountBadge").textContent = db.deals.length;
+      $("publishBanner").textContent = `${newId} published! Switch to "Dealer, Truck & Storage View" to lock escrow or reserve godown.`;
+      $("publishBanner").classList.remove("hidden");
+    });
+
+    function renderPartnerBoard() {
+      $("dealCountBadge").textContent = db.deals.length;
+      $("dCount").textContent = db.dealers.length;
+      $("tCount").textContent = db.trucks.length;
+      $("sCount").textContent = db.storages.length;
+
+      $("dirDealers").innerHTML = db.dealers.map((d) => `<div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><div class="font-bold">${d.name}</div><div class="text-[var(--muted-foreground)]">${d.location} • ${inr(d.bid)}/Q</div></div>`).join("");
+      $("dirTrucks").innerHTML = db.trucks.map((t) => `<div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><div class="font-bold">${t.agency}</div><div class="text-[var(--muted-foreground)]">${t.route} • ${inr(t.rate)}/Q</div></div>`).join("");
+      $("dirStorages").innerHTML = db.storages.map((s) => `<div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><div class="font-bold">${s.owner}</div><div class="text-[var(--muted-foreground)]">${s.location} • ${inr(s.rent)}/Q/mo</div></div>`).join("");
+
+      $("dealsBoard").innerHTML = "";
+      db.deals.forEach((deal) => {
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2 text-xs";
+        card.innerHTML = `
+          <div class="font-bold">${deal.id}: ${deal.crop} (${deal.qty}Q) — Grade ${deal.grade}</div>
+          <div class="text-[var(--muted-foreground)]">${deal.location} • Farmer Savings: ${inr(deal.savings)} • Status: <b>${deal.status}</b></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="lock-btn px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Lock Escrow &amp; Dispatch Truck</button>
+            <button type="button" class="rent-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold">Reserve Godown on Rent</button>
+          </div>
+        `;
+        card.querySelector(".lock-btn").addEventListener("click", () => {
+          deal.status = "Escrow Locked (2.5% Post-Sale) + Truck Dispatched";
+          renderPartnerBoard();
+        });
+        card.querySelector(".rent-btn").addEventListener("click", () => {
+          deal.status = "Godown Space Reserved on Rent";
+          renderPartnerBoard();
+        });
+        $("dealsBoard").appendChild(card);
+      });
+    }
+
+    $("addPartnerBtn").addEventListener("click", () => {
+      const type = $("partnerType").value;
+      const text = $("partnerText").value.trim();
+      if (!text) return;
+      const nums = text.match(/\d+/g) || [];
+      const title = text.split(",")[0].slice(0, 40) || "New Verified Partner";
+
+      if (type === "dealer") {
+        db.dealers.unshift({ name: title, location: "Pune District", crops: "Soybean, Wheat", bid: Number(nums[0]) || 4900, payout: "24h Escrow" });
+      } else if (type === "truck") {
+        db.trucks.unshift({ agency: title, route: text.slice(0, 50), free: Number(nums[0]) || 20, rate: Number(nums[1]) || 65, slot: "Daily Slot" });
+      } else {
+        db.storages.unshift({ owner: title, location: "Pune District", type: "Dry Ventilated Godown", free: Number(nums[0]) || 200, rent: Number(nums[1]) || 25 });
+      }
+
+      $("partnerText").value = "";
+      $("partnerBanner").textContent = `Added ${type} to live directory!`;
+      $("partnerBanner").classList.remove("hidden");
+      renderPartnerBoard();
+    });
+
+    runAnalysis();
+  </script>
+</body>
+</html>
